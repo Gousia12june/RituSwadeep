@@ -1099,7 +1099,7 @@
           Blessings &amp; RSVP
         </h2>
         <p class="italic text-base sm:text-lg text-[#4d4235] mt-1">
-          Confirm your presence &amp; leave a heartfelt blessing for Ritu &amp; Swadeep
+          Confirm your presence &amp; send your heartfelt blessing directly on WhatsApp
         </p>
       </div>
 
@@ -1133,8 +1133,8 @@
             <span>Copy Invitation Summary</span>
           </button>
 
-          <button type="submit" class="gold-badge px-7 py-2.5 rounded-full text-xs font-medium tracking-[0.14em] uppercase shadow hover:opacity-95 transition cursor-pointer">
-            Post Blessing
+          <button type="submit" class="gold-badge inline-flex items-center gap-2 px-7 py-2.5 rounded-full text-xs font-medium tracking-[0.14em] uppercase shadow hover:opacity-95 transition cursor-pointer">
+            <span>Post Blessing</span>
           </button>
         </div>
       </form>
@@ -1441,9 +1441,11 @@
     });
 
     // =========================================================================
-    // 6. BLESSINGS WALL & CLIPBOARD SHARE
+    // 6. BLESSINGS WALL (WHATSAPP FORWARD) & CLIPBOARD SHARE
     // =========================================================================
     const STORAGE_KEY = 'swadeep_ritu_blessings_v2';
+    const WHATSAPP_NUMBER = '917415197576';
+
     const defaultBlessings = [
       {
         name: "The Ramteke & Ganvir Families",
@@ -1516,7 +1518,18 @@
       nameInput.value = '';
       messageInput.value = '';
       renderBlessings();
-      showToast('Thank you! Your warm blessing has been added.');
+      showToast('Opening WhatsApp to send your blessing...');
+
+      // Forward Blessing & RSVP to WhatsApp Number (917415197576)
+      const whatsappMessage = [
+        "*Wedding Blessing & RSVP — Ritu Weds Swadeep*",
+        `*Name:* ${name}`,
+        `*Attendance:* ${attendance}`,
+        `*Blessing:* ${message}`
+      ].join("\n");
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
 
     document.getElementById('share-invite-btn').addEventListener('click', () => {
